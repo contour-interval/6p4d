@@ -1,0 +1,15 @@
+// ---------- what else is lying about: burnt columns, trench lines, dead trucks. Scenery only, drawn in batches of one shape ----------
+{const many=(geo,mat,L,par,W)=>{const m=new THREE.InstancedMesh(geo,mat,L.length),o=new THREE.Object3D();L.forEach(([x,z,a,t,s],i)=>{o.position.set(x,W.H(x,z)+(t||0),z);o.rotation.set((i*7%5-2)*.02,a,(i*3%5-2)*.03,'YXZ');o.scale.setScalar(s||1);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.frustumCulled=false;par.add(m);return m},
+ truckG=(()=>{const a=lam(0x2b2620),b=lam(0x4d3626),k=lam(0x15120e),L=[bx3(2.2,.3,6.6,a,0,.95,0),bx3(2.2,1.5,1.7,a,0,1.75,-2.3),bx3(1.9,.6,.05,k,0,2.05,-3.17),bx3(2.3,.7,.08,b,0,1.4,3.2),bx3(.08,.7,4,b,1.12,1.4,1.2),bx3(.08,.45,3.4,b,-1.12,1.3,1)];for(const x of[-.9,0,.9])L.push(bx3(.06,1.2,.06,k,x*1.2,2.1,.2+x));for(const s of[-1,1])for(const z of[-2.2,1.3,2.5])L.push(cyl(.5,.5,.35,8,k,s*1,.5,z,2));return melt(L)})(),
+ tankG=(()=>{const a=lam(0x2e2821),b=lam(0x4a3425),k=lam(0x14110d),L=[bx3(3.2,.7,6.3,a,0,.95,0),bx3(2.4,.3,5.2,b,0,1.4,.2),cyl(1.0,1.35,.7,9,a,.1,1.85,-.3),cyl(.09,.11,4.4,6,k,.25,1.8,-3.5,1)];for(const s of[-1,1])L.push(bx3(.55,.8,6.1,k,s*1.45,.5,0));return melt(L)})();
+ // Kuwait: a road's worth of vehicles that did not get away, and the trenches either side of it. Sizes are roughly those of a T-55 and an army truck
+ {const r=mulberry(1991),T=[],K=[],D=[],lz=openGround(WKR,WAR.lz[0],WAR.lz[1]+KOZ,38),free=(x,z,q)=>Math.hypot(x-lz[0],z-lz[1])>q+60&&WAR.guns.every(([a,b])=>Math.hypot(x-lz[0]-a,z-lz[1]-b)>q+45)&&WELR.every(w=>Math.hypot(x-w.x,z-w.z)>q+30);
+  for(let i=0;i<120;i++){const t=i/120,x=-3400+t*6800+(r()-.5)*24,z=KOZ-1650-900*Math.sin(t*2.6)+(r()-.5)*34;if(free(x,z,6))(r()<.36?T:K).push([x,z,1.35+(r()-.5)*1.5+(r()<.3?3.1:0)])}
+  for(let i=0;i<46;i++){const x=(r()-.5)*5600,z=KOZ-2600+(r()-.5)*4600;if(free(x,z,8))T.push([x,z,r()*6.3,-.7])}
+  for(const[x0,z0,a,n]of[[-1500,-2050,.15,16],[700,-1750,-.2,18],[-900,-3700,.3,16],[1500,-3100,1.2,14],[-2300,-2900,1.4,12]])for(let i=0;i<n;i++){const x=x0+Math.cos(a)*36*i,z=KOZ+z0-Math.sin(a)*36*i;if(free(x,z,22))D.push([x,z,a])}
+  const G=new THREE.Group(),dm=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});KU.add(G);KU.userData.far=G;many(tankG,FUSED,T,G,WKR);many(truckG,FUSED,K,G,WKR);many(FORT.ditch,dm,D,G,WKR)}
+ // Guadalcanal: trucks and gun vehicles caught round the apron, along the roads and by the houses
+ {const r=mulberry(2031),T=[],K=[],free=(x,z)=>Math.hypot(x-WG.lz[0],z-WG.lz[1])>60&&WG.sites.every(s=>Math.hypot(x-s[0],z-s[1])>26)&&!WG.roofAt(x,z,4)&&!WG.wet(x,z)&&Math.abs(onRun(x,z)[1])>30;
+  for(let i=0;i<26;i++){const x=760+r()*400,z=OZ-190+r()*270;if(free(x,z))(r()<.3?T:K).push([x,z,r()*6.3])}
+  for(const[,P]of GEO.roads)for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(Math.hypot(a[0],a[1])>1900||l<40||r()>.22)continue;const t=r(),x=a[0]+(b[0]-a[0])*t,z=OZ+a[1]+(b[1]-a[1])*t;if(free(x,z))(r()<.25?T:K).push([x,z,Math.atan2(-(b[0]-a[0]),-(b[1]-a[1]))+(r()-.5)*.7])}
+  many(tankG,FUSED,T,SHORE,WG);many(truckG,FUSED,K,SHORE,WG)}}

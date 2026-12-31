@@ -1,0 +1,5 @@
+const x=hud.getContext('2d');let WW=1,HH=1,D=1,SA=[0,0,0,0];const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(probe);
+function size(){WW=innerWidth;HH=innerHeight;D=Math.min(2,devicePixelRatio||1);hud.width=WW*D;hud.height=HH*D;ren.setPixelRatio(PR);ren.setSize(WW,HH,false);const s=getComputedStyle(probe);SA=[s.paddingTop,s.paddingRight,s.paddingBottom,s.paddingLeft].map(v=>parseFloat(v)||0)}addEventListener('resize',size);size();
+const INK='#eef2e4',YEL='#ffd45c',DK='rgba(18,24,14,.62)',font=(s,b)=>x.font=(b?'700 ':'')+s+'px ui-monospace,Menlo,monospace';
+const word=(t,a,b,s,c,al,bold)=>{font(s,bold);x.textAlign=al||'left';x.lineWidth=4;x.strokeStyle='rgba(14,18,10,.75)';x.lineJoin='round';x.strokeText(t,a,b);x.fillStyle=c||INK;x.fillText(t,a,b)};
+const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
