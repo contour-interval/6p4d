@@ -29,7 +29,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:8px 0}dt{colo
 #brief a,#bug{color:#ffd45c}#bug{display:block;margin:8px 0;font-size:13px;opacity:.85}#bHow{width:100%}
 </style></head><body>
 <canvas id="gl"></canvas><canvas id="hud"></canvas>
-<div id="bar"><button id="bEng" class="hide">Engine off</button><button id="bFast" class="hide">Speed 1x</button><button id="bSkip" class="hide">Skip to shore</button><button id="bDas" class="hide" aria-label="See through the aircraft with its infrared cameras">DAS</button><button id="bMap" class="hide">Map</button><button id="bCen" class="hide">Center</button><button id="bSeat">Seat view</button><button id="bTake" class="hide">Take over</button><button id="bAgain">Restart</button><button id="bMenu">Menu</button></div>
+<div id="bar"><button id="bEng" class="hide">Engine off</button><button id="bFast" class="hide">Speed 1x</button><button id="bSkip" class="hide">Skip to shore</button><button id="bDas" class="hide" aria-label="See through the aircraft with its infrared cameras">DAS</button><button id="bEj" class="hide" style="background:repeating-linear-gradient(-45deg,#ffd21f 0 9px,#1b1b14 9px 18px);color:#fff;font-weight:bold;text-shadow:0 0 3px #000,0 0 3px #000">Eject</button><button id="bMap" class="hide">Map</button><button id="bCen" class="hide">Center</button><button id="bSeat">Seat view</button><button id="bTake" class="hide">Take over</button><button id="bAgain">Restart</button><button id="bMenu">Menu</button></div>
 <div id="map" class="hide"><canvas id="mapC" aria-label="Map of the battlefield"></canvas><div id="mapB"><button id="mOut" aria-label="Zoom out">−</button><button id="mIn" aria-label="Zoom in">+</button><button id="mRt">Whole route</button><button id="mMe">You</button><button id="mX">Close</button></div></div>
 <div id="menu" class="ov"><div class="box"><div id="mMain"><div class="a"><div class="hd"><h1>Six Pedals</h1><button id="bSet">Settings</button></div><p class="in">It is radio controlled. Nobody is on board, so nobody can stop you.</p>
 <p class="l">Where</p><div class="g" id="fields"></div><div class="seg" id="jobs" role="group" aria-label="What to do there"></div><p class="l">Aircraft</p><div class="g" id="craft"></div><p id="note"></p><p id="brief"></p>
@@ -44,7 +44,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:8px 0}dt{colo
 <div id="how" class="ov hide" style="z-index:5"><div class="box"><h2>How to play</h2>
 <p><b>Fly.</b> Left thumb: height or throttle. Right thumb: the stick. The buttons underneath are the pedals.</p>
 <p><b>Look.</b> Seat view puts you inside. Tilt the phone, or drag on the sky. Center looks ahead again.</p>
-<p><b>Fight.</b> Huey: land the Marines, your door gunners shoot by themselves. Cobra: tap a target, then press TOW or Rockt. Jets: "change" picks the weapon, and the button beside it releases it.</p>
+<p><b>Fight.</b> Huey: land the Marines, your door gunners shoot by themselves. Cobra: tap a target, then press TOW or Rockt. Jets: tap a weapon, then press the release button. A loaded Harrier is too heavy to go straight up: nozzles to fly, full throttle, then half way down near the bow. It lands straight down. Badly hit, a jet offers Eject.</p>
 <p><b>Missiles.</b> Flares go out by themselves. In the F-35B, turn side on to a radar missile and press Chaff.</p>
 <p><b>Easy</b> marks the enemy and shows a path. <b>Hard</b> marks nothing and the enemy is better.</p>
 <p><b>Watch</b> lets the computer fly, so you can see how it is done.</p>

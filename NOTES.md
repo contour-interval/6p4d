@@ -202,3 +202,10 @@ Next: a combat mode as its own version, true to each aircraft (landing troops, f
 - Computer Cobra on Hard lost 12 of 12 by stopping too sharply from speed and losing the rotor's weight. `pilot.js` now asks for at most 9 m/s less than the present speed. After: 7 of 12 Hard, 12 of 12 Easy.
 - Computer runs, 12 each, best way. Easy: Huey, Harrier, Cobra, V-22, F-35B all 12. Hard: Huey 5, Harrier 7, Cobra 7, V-22 4, F-35B 7.
 - Realism gaps: no radar warning scope, flares are automatic, the F-35B cockpit is not the real touchscreen, the 1991 Harrier day-attack model had no radar.
+
+## v31: Harrier loadout, weapon buttons, eject, Mi-8s (update 14)
+- One chip per weapon with what is left (`armChips`), and one release button. Replaces the cycling button (key G still cycles).
+- Harrier: three Mk 82, three Rockeye, two AIM-9, gun pod. `heft` in `flight.js` divides thrust by up to 1.5 with six bombs, so it needs a rolling takeoff (about 90 m of deck). Bombs still on at landing are dropped in the sea when the nozzles come down.
+- Two `heli` (made-up Iraqi Mi-8) circle near the Kuwait field, Harrier only. AIM-9 or gun. Not needed to win. The computer pilot does not attack them.
+- Eject button for both jets once half the holes they can take are used. It ends the battle.
+- Computer runs, 8 each. Harrier Easy 8 of 8, Hard 4 of 8. Nothing tried on a real phone.

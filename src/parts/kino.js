@@ -2,7 +2,7 @@
 // The whole world slows, not only the picture, so nothing is made up: it is the same bomb on its way to the same place. A tap or the space bar skips it
 const ARMS={};WEAPON.nine=()=>winder(1);for(const k in WEAPON){const o=ARMS[k]=WEAPON[k]();o.visible=false;o.rotation.order='YXZ';scene.add(o)}{const M={mk82:'go',sdb:'gk',aam:'gl',nine:'gl',tow:'go'};for(const k in M)ARMS[k].material=airMat(M[k])}
 const FLANK=[0,1].map(()=>{const o=flanker();o.material=airMat('gn');o.visible=false;o.rotation.order='YXZ';scene.add(o);return o});
-const ARMN={mk82:'500 lb bomb',sdb:'StormBreaker',aam:'AMRAAM',nine:'AIM-9X',tow:'TOW'},FOEN={mg:'Machine gun',aaa:'Gun vehicle',sam:'Missile crew',zsu:'Shilka',s60:'57 mm gun',boat:'Sea drone',bsam:'Sea drone'};
+const ARMN={mk82:'500 lb bomb',sdb:'StormBreaker',aam:'AMRAAM',nine:'AIM-9X',tow:'TOW'},FOEN={heli:'Mi-8',mg:'Machine gun',aaa:'Gun vehicle',sam:'Missile crew',zsu:'Shilka',s60:'57 mm gun',boat:'Sea drone',bsam:'Sea drone'};
 let KINO=null,kinoN=0;
 const kinoOff=()=>{KINO=null;$('bar').classList.toggle('hide',mode!=='fly'||!!film);for(const k in ARMS)ARMS[k].visible=false;for(const o of FLANK)o.visible=false;kinoN=performance.now()+(g.wire?1500:6000)};
 const kinoSet=()=>SAVE.kino==null?!CALM:SAVE.kino;
