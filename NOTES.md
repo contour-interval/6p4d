@@ -9,7 +9,7 @@ Radio-controlled hover-and-land prototype: F-35B (easy), Harrier, helicopter (ha
 - The F-35B has two control modes: `wire` (hover mode) and `fighter`, joined by `convert`. The ten seconds it takes is a guess.
 - The storm deck job is also in `flight.js`: `SHIP`, `SWELL`, `shipAt` (roll, pitch, heave and the lulls), `seaWind` (gusts, shear, the bad air behind the hangar) and `haul` (the Beartrap cable). The old moving truck job is no longer a stage, though some of its code remains.
 - `src/wreck.js`: the bending, breaking and exploding metal (points joined by beams). `node src/wreck.test.cjs` drops both kinds.
-- `src/game.js` is put together from `src/parts/` by `python3 src/parts/asm.py`. Edit the parts. It holds: drawing, thumbs, sound, menus, the crash film (`filming`, `explode`), and the F-35B and Huey, which are drawn in code.
+- `src/game.js` is put together from `src/parts/` by `python3 src/parts/asm.py` (it is not committed). Edit the parts. It holds: drawing, thumbs, sound, menus, the crash film (`filming`, `explode`), and the F-35B and Huey, which are drawn in code.
 - `src/assets.js`: helicopter, truck, paint, trees and ground taken from TC89 by `src/bake.cjs`.
 - `node src/build.mjs` rebuilds the page. `node src/bot.test.cjs` has a slow computer pilot fly every job.
 

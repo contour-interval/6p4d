@@ -1,0 +1,15 @@
+{
+  "name": "6p4d",
+  "private": true,
+  "license": "SEE LICENSE IN README.md",
+  "author": "Contour Interval",
+  "scripts": {
+    "build": "cd src && python3 parts/asm.py && node build.mjs",
+    "test": "npm run build && cd src && for t in regimes numbers v22 wreck bot train; do node $t.test.cjs || exit 1; done && node combat.test.cjs 8",
+    "smoke": "npm run build && node src/tools/smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0",
+    "three": "0.128.0"
+  }
+}

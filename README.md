@@ -10,10 +10,11 @@ The quote is where the name comes from. This game is not connected with *Red vs.
 
 A phone game: hover, fly, fight and land real aircraft at real sizes and speeds. `six-pedals.html` is the whole game apart from three.js. Each version up to v28 is its own commit of that file; the source starts at v29. Working notes are in [NOTES.md](NOTES.md).
 
-- Build: from `src/`, `python3 parts/asm.py`, then `node build.mjs`.
-- Test: `node src/regimes.test.cjs`, and the other `*.test.cjs` files. `HARD=1 node src/combat.test.cjs 30 kuwait` flies the Hard battle.
+- Build: `npm run build` (needs Node and Python).
+- Test: `npm test`, under a minute. `HARD=1 node src/combat.test.cjs 30 kuwait` flies the Hard battle.
+- Smoke test in a browser: `npm install`, then `npm run smoke`.
 - Reference photos are not in here. `refs/CREDITS.tsv` lists each one with its source and licence. The raw map downloads are left out too; the scripts in `refs/` fetch them.
-- The screenshot tools in `src/tools/` expect three.js in a checkout of TC89 next door, and some have fixed paths.
+- The Python scripts in `src/tools/` turn reference photos into measurements. Some have fixed paths.
 
 ## Credits and licence
 

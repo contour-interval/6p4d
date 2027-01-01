@@ -1,2 +1,0 @@
-const fs=require('fs'),R=f=>fs.readFileSync('src/'+f,'utf8');const F=new Function(R('wreck.js')+R('flight.js')+R('desert.js')+R('combat.js')+';return{newTry,WELL,WK}')();const w=F.newTry(5,F.WK,2).war;
-for(const alt of[12,60,250])for(const g of w.guns){let r='';for(let z=0;z>=-2700;z-=100){const x=285*z/-2731;r+=Math.hypot(g.x-x,g.z-z)>1500?'-':F.WK.smoky(g.x,2.6,g.z,x,alt,z)?'#':'.'}console.log(alt,r)}

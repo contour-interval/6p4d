@@ -2,3 +2,5 @@ node_modules/
 __pycache__/
 .DS_Store
 scratch/
+src/game.js
+out/
