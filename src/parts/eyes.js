@@ -5,10 +5,11 @@ const eyes=()=>!!WATCH&&!!SAVE.eyes&&SAVE.seat;
 // which view a flight begins in. Hard starts in the seat, and remembers its own choice
 const seatPick=()=>{if(SAVE.seatE==null)SAVE.seatE=!!SAVE.seat;SAVE.seat=SAVE.hard?SAVE.seatH!==false:SAVE.seatE};
 const seatKeep=()=>{SAVE[SAVE.hard?'seatH':'seatE']=SAVE.seat;keep()};
+const cenFit=()=>$('bCen').classList.toggle('hide',!TL.on||eyes());
 const HQ=new THREE.Quaternion(),HV=new THREE.Vector3();
 // how far round, and how far up, a point is from the nose
 const fromNose=(q,p)=>{HV.set(p.x-cam.position.x,p.y-cam.position.y,p.z-cam.position.z).applyQuaternion(HQ.copy(q).conjugate()).normalize();return[Math.atan2(-HV.x,-HV.z),Math.asin(clamp(HV.y,-1,1))]};
-function headMove(dt,q){const s=g,h=HEAD,k=clamp(dt,0,.05);let Y=0,P=0,R=0,v=3;
+function headMove(dt,q){const s=g,h=HEAD,k=clamp(dt,0,.05);if(eyes())TL.y=TL.p=0;let Y=0,P=0,R=0,v=3;
  if(eyes()){const e=s.eyeP;h.since+=dt;if(e&&e.why!==h.why&&(h.since>2.6||e.hold>0||!h.why)){h.why=e.why;h.since=0}h.scan+=dt;const at=e&&e.at;
   if(at==='panel'||h.scan%9<.7&&s.speed<60&&s.agl<90){P=-.5}else if(at){[Y,P]=fromNose(q,at);const d=near3(s,at);if(d<30){Y*=d/30;P=lerp(-.17,P,d/30)}Y=clamp(Y,-2.3,2.3);P=clamp(P,-.62,.75)}v=5;R=-clamp(s.roll,-.7,.7)*.2}
  else if(!WATCH&&SAVE.head!==false&&!CALM&&!s.down){const b=ss(8,30,s.speed||0);Y=clamp(s.roll,-1,1)*.36*b;R=-clamp(s.roll,-1,1)*.22;if((s.phase==='out'||s.phase==='land'||s.phase==='gates')&&!s.S.free){const T=s.phase==='gates'?s.ring:target(s),d=Math.hypot(T.x-s.x,T.z-s.z),w=(1-ss(500,1300,d))*ss(6,40,d);if(w>0){const[a,e]=fromNose(q,T);if(Math.abs(a)<1.9){Y+=clamp(a*.7,-.85,.85)*w;P+=clamp(e*.6,-.3,.25)*w}}}}
@@ -36,14 +37,14 @@ function stance(a,b,c){const k=Math.PI/180,A=Math.cos(a*k),B=Math.cos(b*k),C=Mat
 // how far the phone turned between two stances, as [left, up] on the screen, in radians
 function swung(R,Q,face){const d=(i,j)=>R[i]*Q[j]+R[i+3]*Q[j+3]+R[i+6]*Q[j+6],a=(d(2,1)-d(1,2))/2,b=(d(0,2)-d(2,0))/2,z=(d(1,0)-d(0,1))/2,f=face*Math.PI/180,c=Math.cos(f),s=Math.sin(f);
  const left=a*Q[6]+b*Q[7]+z*Q[8],most=Math.hypot(a*s+b*c,z);return[Math.sign(left)*Math.min(Math.abs(left)*1.41,most),a*c-b*s]}
-function tilted(e){if(!TL.on||e.alpha==null||e.beta==null||e.gamma==null)return;TL.seen=true;const t=performance.now(),Q=stance(e.alpha,e.beta,e.gamma),R=TL.was,dt=(t-TL.t)/1000;TL.was=Q;TL.t=t;if(!R||dt>.25||mode!=='fly')return;
+function tilted(e){if(!TL.on||e.alpha==null||e.beta==null||e.gamma==null)return;TL.seen=true;const t=performance.now(),Q=stance(e.alpha,e.beta,e.gamma),R=TL.was,dt=(t-TL.t)/1000;TL.was=Q;TL.t=t;if(!R||dt>.25||mode!=='fly'||eyes())return;
  const face=typeof window.orientation==='number'?window.orientation:screen.orientation?screen.orientation.angle:0;let[l,u]=swung(R,Q,face);const v=Math.hypot(l,u)*57.3/Math.max(dt,.008);if(v>900)return;
  // a hand is never quite still
  const k=(1.4+clamp((v-8)/50,0,1))*Math.min(1,v/1.5);TL.y=clamp(TL.y+l*k,-2.7,2.7);TL.p=clamp(TL.p+u*k,-.9,1.1)}
 const tiltOff=()=>{TL.on=false;TL.was=null;TL.y=TL.p=0;removeEventListener('deviceorientation',tilted);$('bCen').classList.add('hide')};
 // an iPhone asks, and only straight after a tap
 async function tiltOn(){if(TL.on||!canTilt())return;const no=t=>{toast=t;toastT=5;tiltOff()};try{const ask=DeviceOrientationEvent.requestPermission;if(ask&&await ask.call(DeviceOrientationEvent)!=='granted')return no('The phone said no to motion. Close the browser completely to be asked again. Drag still works.')}catch(e){return no('The phone would not ask for motion here. Drag still works.')}
- Object.assign(TL,{on:true,seen:false,was:null,y:0,p:0});addEventListener('deviceorientation',tilted);$('bCen').classList.remove('hide');setTimeout(()=>{if(TL.on&&!TL.seen)no('No motion readings reach the game here. Drag still works.')},4000)}
+ Object.assign(TL,{on:true,seen:false,was:null,y:0,p:0});addEventListener('deviceorientation',tilted);cenFit();setTimeout(()=>{if(TL.on&&!TL.seen)no('No motion readings reach the game here. Drag still works.')},4000)}
 const tiltSet=v=>{SAVE.tilt=v;keep();v?tiltOn():tiltOff()};
 // the first battle asks once which way to look round
 const askFirst=go=>{if(SAVE.tilt!=null||!canTilt()||!STAGES[SAVE.stage].war){if(SAVE.tilt)tiltOn();return go()}$('tiltAsk').classList.remove('hide');for(const[id,v]of[['bTiltY',true],['bTiltN',false]])$(id).onclick=()=>{$('tiltAsk').classList.add('hide');tiltSet(v);go()}};
