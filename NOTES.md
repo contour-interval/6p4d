@@ -222,5 +222,5 @@ Next: a combat mode as its own version, true to each aircraft (landing troops, f
 - Manual chaff and flare on Hard in the jets.
 - Story: no night bombardment on Guadalcanal; three Ospreys; F-35Bs cover high. Skippable C-130 landing cutscene after a win there.
 - Menu follows TC89: pictures drawn from the aircraft models, Fly and Watch above How to play, story underneath.
-- Tests: Easy Kuwait 40/40, Guadalcanal V-22 16/16 and F-35B bombing 8/8. Hard is unchanged from the previous build within noise; computer Huey high approach and "only watching" still win 0/8 on Hard.
+- Tests: Easy Kuwait 40/40, Guadalcanal V-22 16/16 and F-35B bombing 8/8. Hard Kuwait is about the same as the previous build (Hard Guadalcanal not rerun); computer Huey high approach and "only watching" still win 0/8 on Hard.
 - Not modelled: off-boresight AIM-9X outside the one scripted J-15 encounter.
