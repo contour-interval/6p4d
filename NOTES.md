@@ -224,3 +224,9 @@ Next: a combat mode as its own version, true to each aircraft (landing troops, f
 - Menu follows TC89: pictures drawn from the aircraft models, Fly and Watch above How to play, story underneath.
 - Tests: Easy Kuwait 40/40, Guadalcanal V-22 16/16 and F-35B bombing 8/8. Hard Kuwait is about the same as the previous build (Hard Guadalcanal not rerun); computer Huey high approach and "only watching" still win 0/8 on Hard.
 - Not modelled: off-boresight AIM-9X outside the one scripted J-15 encounter.
+
+## v34 (update 17): Harrier hard deck in Kuwait
+- 10,000 ft floor over land for the player's and computer's Harrier: warning below it, time below shown on the end screen. The scripted support Harrier in the helicopter raids still dives low.
+- Bombing from up there: impact search runs longer, the Harrier's bomb spread is 0.4 of before (game choice, so that six bombs can still hit), 4 more minutes of fuel, chase view tilts down.
+- Helicopters stay low, as in 1991.
+- Computer Harrier over 8 runs: Easy 8/8, Hard 4/8. A Harrier that never bombs (test only) now loses the Hueys: 1/8 Easy, 0/8 Hard.
