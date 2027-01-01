@@ -5,8 +5,8 @@ WG.near=near;
 // how far inland, from the real coastline, as a picture the graphics chip can look up. L is measured from the middle of the runway
 const SDFT=new THREE.DataTexture(GX.sdf,G1,G1,THREE.LuminanceFormat,THREE.UnsignedByteType);SDFT.magFilter=SDFT.minFilter=THREE.LinearFilter;SDFT.needsUpdate=true;
 const COASTG=`uniform sampler2D cst;float coast(vec2 L){if(L.y>4000.)return -510.;return (texture2D(cst,(L-vec2(${gl1(GEO.x0)},${gl1(GEO.z0)}))/${gl1(G1*GC)}).r*255.-128.)*4.;}`;
-// what the bombardment left. Each hole: x, z from the middle of the runway, radius in metres. The sizes are guesses for 225 to 900 kg bombs and ships' guns
-const HOLES=(()=>{const r=mulberry(31),L=[],lz=[WG.lz[0],WG.lz[1]-OZ],ok=(x,z,q)=>Math.hypot(x-lz[0],z-lz[1])>34+q&&!WG.sites.some(s=>Math.hypot(x-s[0],z-s[1]+OZ)<13+q)&&WG.inland(x,z+OZ)>10&&!L.some(h=>Math.hypot(h[0]-x,h[1]-z)<(h[2]+q)*.9),add=(x,z,q)=>{if(ok(x,z,q))L.push([x,z,q])},ru=(u,v)=>{const p=offRun(u,v);return[p[0],p[1]-OZ]};
+// no bombardment: the raid goes in quietly, so the runway is whole for the C-130s. This placed holes once. Each hole: x, z from the middle of the runway, radius in metres. The sizes are guesses for 225 to 900 kg bombs and ships' guns
+const HOLES=(()=>{const r=mulberry(31),L=[],lz=[WG.lz[0],WG.lz[1]-OZ],ok=(x,z,q)=>Math.hypot(x-lz[0],z-lz[1])>34+q&&!WG.sites.some(s=>Math.hypot(x-s[0],z-s[1]+OZ)<13+q)&&WG.inland(x,z+OZ)>10&&!L.some(h=>Math.hypot(h[0]-x,h[1]-z)<(h[2]+q)*.9),add=()=>{},ru=(u,v)=>{const p=offRun(u,v);return[p[0],p[1]-OZ]};
  for(const u of[-980,-760,-610,-330,-40,170,420,600,830,990])for(let k=0;k<2;k++)add(...ru(u+(r()-.5)*70,(r()-.5)*34),4.5+r()*4.5);
  for(const T of GEO.taxi)for(let i=0;i<T.length;i+=2)if(r()<.5)add(T[i][0]+(r()-.5)*24,T[i][1]+(r()-.5)*24,3.5+r()*4);
  for(let i=0;i<34;i++)add(780+r()*380,-190+r()*270,2.5+r()*r()*7);for(let i=0;i<110;i++){const c=[[560,150],[-250,-800],[-1030,560],[-1500,-180],[1930,1900],[-60,1150]][i%6],a=r()*6.283,q=16+r()*r()*190;add(c[0]+Math.cos(a)*q,c[1]+Math.sin(a)*q,1.4+r()*r()*6)}

@@ -43,6 +43,7 @@ function fcr(s,X0,Y0,S){const w=s.war,lk=airLock(s),c=airNext(s),far=bandits(w).
   word((d/NM).toFixed(0)+' nm',X0+S-4,Y0+12,11,'#fff','right');word((vc>=0?'+':'')+vc.toFixed(0)+' kt',X0+S-4,Y0+25,11,GRN,'right')}
  // time for our own missile: A is seconds until its own radar takes over, T is seconds to reach the target after that
  const m=w.aam.find(q=>q.ours&&q.T&&!q.lost&&!q.off);let cue='';if(m){const d=near3(m,m.T),V=Math.max(300,Math.hypot(m.vx,m.vy,m.vz)),pit=18e3;cue=d>pit?'A '+Math.ceil((d-pit)/V):'T '+Math.ceil(d/V)}else if(lk){const d=near3(s,lk);cue=d<=rneM()?'SHOOT':d<=AIR2.max?'IN RANGE':''}
+ const own=w.aam.find(q=>q.ours&&q.own&&q.T&&!q.lost&&!q.off&&near3(q,q.T)>18e3);if(own){const o=offNose(s,own.T),a=Math.abs(o);word(a<.7?'CRANK '+(o>=0?'RIGHT':'LEFT'):a<AIR2.lock?'CRANKING':'TURN BACK',X0+S/2,Y0+S-28,12,a<.7||a>=AIR2.lock?'#ffd45c':GRN,'center',1)}
  if(cue)word(cue,X0+S/2,Y0+S-14,13,cue==='SHOOT'?'#fff':GRN,'center',1)}
 // the warning receiver: you in the middle, the nose at the top. A radar that is only looking sits on the outer ring, one that has you sits inside, a missile flashes
 function rwr(s,cx,cy,R){const w=s.war,m=airIn(s),sym=(q,label,r,col,box)=>{const a=offNose(s,q),px=cx-Math.sin(a)*r,py=cy-Math.cos(a)*r;word(label,px,py+4,12,col,'center',1);if(box){x.strokeStyle=col;x.lineWidth=1.4;x.beginPath();if(box===1){x.moveTo(px,py-11);x.lineTo(px+11,py);x.lineTo(px,py+11);x.lineTo(px-11,py);x.closePath()}else x.arc(px,py,11,0,7);x.stroke()}};

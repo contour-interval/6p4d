@@ -215,3 +215,12 @@ Next: a combat mode as its own version, true to each aircraft (landing troops, f
 - Cobra: chips TOW, Rockets, Cannon. Automatic choice is TOW for tanks, radar guns and missile crews, rockets (38, to 2,400 m) for the rest, cannon only where neither can point or is left. The computer's way out of its own downwash is in `pilot.js`.
 - F-35B: radar page (B-scope, launch ranges, time for own missile) and warning receiver replace the round radar, hit chance and lock bar. Laid out from public F-16 conventions, not a real F-35 screen.
 - Computer Cobra: Easy 24 of 24, Hard 16 of 24.
+
+## v33 (update 16): weapons, air combat, cutscene, menu
+- Each weapon chip releases its own weapon. The computer Harrier fires Sidewinders at the Mi-8s.
+- Seeker tone, SHOOT cue inside no-escape range, CRANK / TURN BACK cue while an AMRAAM still needs the radar. Turn too far away before 18 km and the missile goes blind.
+- Manual chaff and flare on Hard in the jets.
+- Story: no night bombardment on Guadalcanal; three Ospreys; F-35Bs cover high. Skippable C-130 landing cutscene after a win there.
+- Menu follows TC89: pictures drawn from the aircraft models, Fly and Watch above How to play, story underneath.
+- Tests: Easy Kuwait 40/40, Guadalcanal V-22 16/16 and F-35B bombing 8/8. Hard is unchanged from the previous build within noise; computer Huey high approach and "only watching" still win 0/8 on Hard.
+- Not modelled: off-boresight AIM-9X outside the one scripted J-15 encounter.

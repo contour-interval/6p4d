@@ -9,7 +9,7 @@ const sheetAt=(A,n,m,cs,x0,z0)=>(x,z)=>{const u=clampF((x-x0)/cs,0,n-1.001),v=cl
 const G1=GEO.n,GC=GEO.cs,sdfAt=sheetAt(GX.sdf,G1,G1,GC,GEO.x0+GC/2,GEO.z0+GC/2),h1At=sheetAt(GX.h1,257,257,56,GEO.x0,GEO.z0),h2At=sheetAt(GX.h2,97,76,300,-15000,-14700),
  cell=(x,z)=>{const i=Math.floor((x-GEO.x0)/GC),j=Math.floor((z-OZ-GEO.z0)/GC);return i<0||j<0||i>=G1||j>=G1?-1:j*G1+i},classAt=(x,z)=>{const k=cell(x,z);return k<0?1:GX.cls[k>>2]>>(k&3)*2&3},riverAt=(x,z)=>{const k=cell(x,z);return k>=0&&!!(GX.riv[k>>3]>>(k&7)&1)};
 // smoke from what was hit before you came. Sizes against a burning oil well
-const FIRES=[[880,-70,.62],[-420,420,.42],[1930,1900,.95],[-1500,-250,.36],[380,-900,.45],[2950,-810,.7],[-60,1150,.3]].map(([x,z,k],i)=>({x,z:z+OZ,k,e:ihash(i,77)}));
+const FIRES=[];
 const WG={far:true,
  // metres inland from the beach; minus is out at sea
  inland(x,z){const l=z-OZ;if(l>4000)return-510;return(sdfAt(x,l)-128)*4},
