@@ -192,3 +192,13 @@ Next: a combat mode as its own version, true to each aircraft (landing troops, f
 - Computer pilot, 30 to 40 runs each, best way of flying. Easy: Huey 30/30, Harrier 28/30, Cobra 28/30, V-22 30/30, F-35B 30/30. Hard: Huey 26/40, Harrier 19/40, Cobra 19/40, V-22 13/30, F-35B 19/30. High in a helicopter on Hard: 0.
 - The computer pilot no longer drops the lever at speed (it bumped the mast), and stops a fast slow-speed descent early.
 - Still true: the wingmen fly through buildings; V-22 Training runs out of time for the computer in 2 to 6 of 20; nothing tested on a phone.
+
+## v30: tilt to look, simpler menu, 57 mm guns, weapon picker (update 13)
+- `parts/eyes.js` (end): tilt to look. Asked at the first Fly or Watch on a touch screen (`SAVE.tilt`), switch `kTilt`, `Center` button. It only moves the view. Drag still works. iOS asks permission from the tap. Not tried on a real phone: a test fed it made-up orientation events.
+- Menu: place, job, aircraft, Easy/Hard, How to play, Report a problem. Places and things in the brief link to Wikipedia.
+- Close-ups never showed for someone with Reduce Motion on, although the switch read on (`CALM`). `kinoSet()` is now what the switch shows and it overrides.
+- `s60` (57 mm, radar) on the way in at Kuwait. The Cobra gun does little to it. Shilkas were already there.
+- Jets have a `change` button beside Drop (key G). Harrier: four Mk 82 and four Rockeye (`w.cbu`), all unguided. The computer pilot does not choose Rockeye.
+- Computer Cobra on Hard lost 12 of 12 by stopping too sharply from speed and losing the rotor's weight. `pilot.js` now asks for at most 9 m/s less than the present speed. After: 7 of 12 Hard, 12 of 12 Easy.
+- Computer runs, 12 each, best way. Easy: Huey, Harrier, Cobra, V-22, F-35B all 12. Hard: Huey 5, Harrier 7, Cobra 7, V-22 4, F-35B 7.
+- Realism gaps: no radar warning scope, flares are automatic, the F-35B cockpit is not the real touchscreen, the 1991 Harrier day-attack model had no radar.

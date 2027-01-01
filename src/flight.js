@@ -4,11 +4,11 @@
 // To add one: a line here, a skin in game.js, and a branch in step() if it flies in a new way (fly 'rotor', 'vector' or 'wire').
 // real: how much of the awkward truth is left in (rotor lag and cross-coupling, sideways drift, sinking in your own downwash, sideslip roll)
 const CRAFT=[
- {id:'f35',name:'F-35B',fly:'wire',hover:.6,note:'Easy. The computer flies, you make suggestions. Get up some speed, then press Convert and it turns into a fighter.',K:{hitV:4,hitH:4,hitT:.45,real:0,level:3}},
- {id:'jet',name:'Harrier',fly:'vector',hover:.75,note:'Tricky. It can stall, spin and roll over, and the real pilot has throttle and nozzles in one hand.',K:{level:.4,drag:.22,sink:.5,wobble:.05,hitV:3.6,hitH:3,hitT:.3,real:.7}},
- {id:'heli',name:'Huey',fly:'rotor',men:8,hover:.5,note:'Hard. A UH-1N at full weight. Every control upsets all the others, and there is not much engine to spare.',K:{torque:1.1,yawDamp:1.1,level:1.1,drag:.08,sink:.5,lag:.28,wobble:.09,hitV:3.4,hitH:3,hitT:.35,real:1}},
- {id:'v22',name:'V-22',fly:'tilt',men:24,hover:.7,note:'Odd. A helicopter that becomes an aeroplane if you tilt the rotors slowly enough. Do not come straight down in it.',K:{level:1.5,drag:.1,sink:.3,wobble:.05,hitV:3.7,hitH:3,hitT:.3,real:.6}},
- {id:'cobra',name:'Cobra',fly:'rotor',gun:true,hover:.53,note:'Hard. An AH-1W, which is a Huey rotor on something a metre wide. You fly and pick the target. The gunner does the aiming.',K:{torque:1.1,yawDamp:1.2,level:1.1,drag:.08,sink:.5,lag:.24,wobble:.07,hitV:3.7,hitH:3,hitT:.35,real:.9},
+ {id:'f35',name:'F-35B',fly:'wire',hover:.6,note:'The computer flies, you make suggestions. Get up some speed, then press Convert and it turns into a fighter.',K:{hitV:4,hitH:4,hitT:.45,real:0,level:3}},
+ {id:'jet',name:'Harrier',fly:'vector',hover:.75,note:'It can stall, spin and roll over, and the real pilot has throttle and nozzles in one hand.',K:{level:.4,drag:.22,sink:.5,wobble:.05,hitV:3.6,hitH:3,hitT:.3,real:.7}},
+ {id:'heli',name:'Huey',fly:'rotor',men:8,hover:.5,note:'A UH-1N at full weight. Every control upsets all the others, and there is not much engine to spare.',K:{torque:1.1,yawDamp:1.1,level:1.1,drag:.08,sink:.5,lag:.28,wobble:.09,hitV:3.4,hitH:3,hitT:.35,real:1}},
+ {id:'v22',name:'V-22',fly:'tilt',men:24,hover:.7,note:'A helicopter that becomes an aeroplane if you tilt the rotors slowly enough. Do not come straight down in it.',K:{level:1.5,drag:.1,sink:.3,wobble:.05,hitV:3.7,hitH:3,hitT:.3,real:.6}},
+ {id:'cobra',name:'Cobra',fly:'rotor',gun:true,hover:.53,note:'An AH-1W, which is a Huey rotor on something a metre wide. You fly and pick the target. The gunner does the aiming.',K:{torque:1.1,yawDamp:1.2,level:1.1,drag:.08,sink:.5,lag:.24,wobble:.07,hitV:3.7,hitH:3,hitT:.35,real:.9},
   // AH-1W at 13,400 lb: the same 48 ft, two blades with a much wider chord, and 2,030 horsepower through the gearbox
   rotor:{m:6100,R:7.315,A:168.1,om:32.6,sig:.0729,a:5.73,I:4900,P:1.515e6,f:2.15,hub:4.05}}];
 // Real sizes and weights, in SI units. numbers.test.cjs flies each aircraft to its limits and compares them with the published figures.

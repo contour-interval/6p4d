@@ -2,10 +2,11 @@
 // The whole world slows, not only the picture, so nothing is made up: it is the same bomb on its way to the same place. A tap or the space bar skips it
 const ARMS={};WEAPON.nine=()=>winder(1);for(const k in WEAPON){const o=ARMS[k]=WEAPON[k]();o.visible=false;o.rotation.order='YXZ';scene.add(o)}{const M={mk82:'go',sdb:'gk',aam:'gl',nine:'gl',tow:'go'};for(const k in M)ARMS[k].material=airMat(M[k])}
 const FLANK=[0,1].map(()=>{const o=flanker();o.material=airMat('gn');o.visible=false;o.rotation.order='YXZ';scene.add(o);return o});
-const ARMN={mk82:'500 lb bomb',sdb:'StormBreaker',aam:'AMRAAM',nine:'AIM-9X',tow:'TOW'},FOEN={mg:'Machine gun',aaa:'Gun vehicle',sam:'Missile crew',zsu:'Shilka',boat:'Sea drone',bsam:'Sea drone'};
+const ARMN={mk82:'500 lb bomb',sdb:'StormBreaker',aam:'AMRAAM',nine:'AIM-9X',tow:'TOW'},FOEN={mg:'Machine gun',aaa:'Gun vehicle',sam:'Missile crew',zsu:'Shilka',s60:'57 mm gun',boat:'Sea drone',bsam:'Sea drone'};
 let KINO=null,kinoN=0;
 const kinoOff=()=>{KINO=null;$('bar').classList.toggle('hide',mode!=='fly'||!!film);for(const k in ARMS)ARMS[k].visible=false;for(const o of FLANK)o.visible=false;kinoN=performance.now()+(g.wire?1500:6000)};
-const kinoWant=()=>SAVE.kino!==false&&!CALM&&mode==='fly'&&g.war&&!g.dead&&!g.result&&!film&&!w;
+const kinoSet=()=>SAVE.kino==null?!CALM:SAVE.kino;
+const kinoWant=()=>kinoSet()&&mode==='fly'&&g.war&&!g.dead&&!g.result&&!film&&!w;
 function kinoFind(){if(KINO||!kinoWant()||g.war.trip||performance.now()<kinoN)return;const s=g,W1=s.war,V=m=>Math.hypot(m.vx,m.vy,m.vz);
  for(const m of W1.aam)if(m.own&&m.t>(m.nine?.8:2)){const T=m.T,d=Math.hypot(T.x-m.x,T.y-m.y,T.z-m.z);if(d<280&&!m.past)return kinoOn(m,m.nine?'nine':'aam','J-15',T)}
  for(const m of W1.tow)if(m.own&&!m.cut){const d=Math.hypot(m.g.x-m.x,m.g.y-m.y,m.g.z-m.z);if(d<140)return kinoOn(m,'tow',FOEN[m.g.kind],m.g)}
@@ -24,7 +25,7 @@ function kinoCam(dt){const k=KINO,m=k.m,port=HH>WW,V=Math.hypot(m.vx,m.vy,m.vz)|
  const d=Math.hypot(E[0]-T.x,E[1]-T.y,E[2]-T.z);if(!k.eye&&(d<R||k.hit>=0))k.eye=[E[0]-T.x,E[1]-T.y,E[2]-T.z];if(k.eye){const f=1+Math.max(0,k.hit)*.35;E[0]=T.x+k.eye[0]*f;E[1]=T.y+k.eye[1]*f;E[2]=T.z+k.eye[2]*f}
  if(k.arm!=='aam')E[1]=Math.max(E[1],HG(E[0],E[2])+1.4);cam.position.set(...E);const a=k.eye?k.hit>=0?1:.6:.5*q*q,f0=1+3*q,F=[P[0]+u[0]*f0,P[1]+u[1]*f0,P[2]+u[2]*f0];k.look=k.look||F.slice();const un=p=>{const v=[p[0]-E[0],p[1]-E[1],p[2]-E[2]],l=Math.hypot(...v)||1;return v.map(c=>c/l)},wd=un(F),td=un([T.x,T.y+(k.air?0:1.5),T.z]),G1=[0,1,2].map(i=>E[i]+20*lerp(wd[i],td[i],a));if(k.eye){const s=Math.min(1,dt*7);for(let i=0;i<3;i++)k.look[i]+=(G1[i]-k.look[i])*s}else k.look=G1;
  cam.fov=port?64:46;cam.lookAt(...k.look);shaken(.12,dt);cam.setViewOffset(WW,HH,0,0,WW,HH);cam.updateProjectionMatrix()}
-function kinoHud(){const k=KINO,b=HH*(WW>HH?.09:.12);x.fillStyle='#000';x.fillRect(0,0,WW,b);x.fillRect(0,HH-b,WW,b);word(ARMN[k.arm]+(k.hit>=0?k.missed?', missed':'':', on its way'),WW/2,Math.max(SA[0]+20,b-14),17,INK,'center',1);if(WW>HH){word(k.what,WW/2-10,HH-b+22,15,YEL,'right',1);word('tap to skip',WW/2+10,HH-b+22,13,'#c3cdb4','left')}else{word(k.what,WW/2,HH-b+22,15,YEL,'center',1);word('tap to skip',WW/2,HH-b+42,13,'#c3cdb4','center')}}
+function kinoHud(){const k=KINO,b=HH*(WW>HH?.09:.12);x.fillStyle='#000';x.fillRect(0,0,WW,b);x.fillRect(0,HH-b,WW,b);word((k.m.cbu?'Rockeye cluster bomb':ARMN[k.arm])+(k.hit>=0?k.missed?', missed':'':', on its way'),WW/2,Math.max(SA[0]+20,b-14),17,INK,'center',1);if(WW>HH){word(k.what,WW/2-10,HH-b+22,15,YEL,'right',1);word('tap to skip',WW/2+10,HH-b+22,13,'#c3cdb4','left')}else{word(k.what,WW/2,HH-b+22,15,YEL,'center',1);word('tap to skip',WW/2,HH-b+42,13,'#c3cdb4','center')}}
 // ---------- the F-35B's radar picture ----------
 // Your own nose is up. Rings every ten nautical miles. Red is theirs, green is ours, white is a missile
 const NM=1852;function airHud(u,land,X0,Y0){const s=g,w1=s.war,A=w1.air;if(w1.glance||!airOn(w1)&&!w1.aam.length)return;const R=land?64:Math.min(74,WW*.19),cx=X0+R+2,cy=Y0+R+16,RN=40*NM,C1=Math.cos(s.yaw),S1=Math.sin(s.yaw),at=q=>{const dx=q.x-s.x,dz=q.z-s.z,a=(C1*dx-S1*dz)/RN*R,b=(S1*dx+C1*dz)/RN*R,l=Math.hypot(a,b),k=l>R-4?(R-4)/l:1;return[cx+a*k,cy+b*k]},c=airNext(s),lk=airLock(s);
