@@ -209,3 +209,9 @@ Next: a combat mode as its own version, true to each aircraft (landing troops, f
 - Two `heli` (made-up Iraqi Mi-8) circle near the Kuwait field, Harrier only. AIM-9 or gun. Not needed to win. The computer pilot does not attack them.
 - Eject button for both jets once half the holes they can take are used. It ends the battle.
 - Computer runs, 8 each. Harrier Easy 8 of 8, Hard 4 of 8. Nothing tried on a real phone.
+
+## v32: T-72s, Cobra weapon priority, F-16 style radar (update 15)
+- T-72 geometry baked from TC89 (`parts/t72.js`), four on the way in at Kuwait. Made-up places.
+- Cobra: chips TOW, Rockets, Cannon. Automatic choice is TOW for tanks, radar guns and missile crews, rockets (38, to 2,400 m) for the rest, cannon only where neither can point or is left. The computer's way out of its own downwash is in `pilot.js`.
+- F-35B: radar page (B-scope, launch ranges, time for own missile) and warning receiver replace the round radar, hit chance and lock bar. Laid out from public F-16 conventions, not a real F-35 screen.
+- Computer Cobra: Easy 24 of 24, Hard 16 of 24.
