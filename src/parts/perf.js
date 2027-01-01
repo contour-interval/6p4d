@@ -2,7 +2,7 @@
 // Quality follows the clock, not the name of the phone: too many late frames and it drops a step, a long quiet spell and it tries one up.
 const LEVEL=[{pr:3,div:3,keep:1},{pr:2.5,div:3,keep:1},{pr:2,div:3,keep:1},{pr:1.5,div:3,keep:1},{pr:1.25,div:3,keep:.8},{pr:1,div:3,keep:.65},{pr:.8,div:3.5,keep:.45}],GOV={lv:2,n:0,late:0,bad:0,good:0,up:0,ban:0,fell:0,hz:60,probe:0,half:false,on:!globalThis.__shots};
 // Most of the drawing cost follows the number of dots, so it stops at 2x unless Settings says otherwise
-const TOPL=()=>SAVE.sharp?0:2,setLevel=l=>{l=Math.max(l,TOPL());GOV.lv=l;const q=LEVEL[l];PR=Math.min(q.pr,devicePixelRatio||1);QUAL.div=q.div*Math.max(.7,PR/1.5);QUAL.keep=q.keep;size()};
+const TOPL=()=>SAVE.gfx===2?0:SAVE.gfx===0?3:2,setLevel=l=>{l=Math.max(l,TOPL());GOV.lv=l;const q=LEVEL[l];PR=Math.min(q.pr,devicePixelRatio||1);QUAL.div=q.div*Math.max(.7,PR/1.5);QUAL.keep=q.keep;size()};
 const frameGap=()=>SAVE.half||GOV.half?1/30:GOV.hz>100?1/60:0;
 // What the phone itself offers: a quarter of a second with nothing drawn at all, before each flight. Measured any other way, a slow game looks just like a slow phone.
 let PRB=null;const listen=()=>{PRB=[]};function probing(now){if(!PRB)return false;PRB.push(now);if(PRB.length<16)return true;const d=PRB.slice(2).map((v,i)=>v-PRB[i+1]).sort((a,b)=>a-b);PRB=null;GOV.hz=Math.round(1000/Math.max(4,d[d.length>>1]));GOV.n=GOV.late=0;return false}

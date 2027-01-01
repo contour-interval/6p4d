@@ -6,6 +6,8 @@ if(!window.THREE){$('load').innerHTML='<p>The 3D library did not load. Check you
 PAINTS.gw=[0xcfc8b4,0x4b4f35,0x25241f];
 let SAVE={};try{SAVE=JSON.parse(localStorage.getItem('sixpedals')||'{}')||{}}catch(e){}
 SAVE=Object.assign({best:{},tries:0,used:0,far:0,who:'us',craft:0,stage:0,sound:true},SAVE);if(SAVE.v!==6){SAVE.v=6;SAVE.best={};SAVE.craft=0;SAVE.stage=0}if(!STAGES[SAVE.stage])SAVE.stage=0;if(!CRAFT[SAVE.craft])SAVE.craft=0;if(!PAINTS[SAVE.who])SAVE.who='us';
+// one graphics setting: 0 saves the battery, 1 is balanced, 2 is sharpest. Older saves had two switches
+if(SAVE.gfx==null)SAVE.gfx=SAVE.sharp?2:SAVE.half?0:1;SAVE.half=SAVE.gfx===0;delete SAVE.sharp;
 const keep=()=>{try{localStorage.setItem('sixpedals',JSON.stringify(SAVE))}catch(e){}};
 const CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 

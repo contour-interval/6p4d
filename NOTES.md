@@ -230,3 +230,8 @@ Next: a combat mode as its own version, true to each aircraft (landing troops, f
 - Bombing from up there: impact search runs longer, the Harrier's bomb spread is 0.4 of before (game choice, so that six bombs can still hit), 4 more minutes of fuel, chase view tilts down.
 - Helicopters stay low, as in 1991.
 - Computer Harrier over 8 runs: Easy 8/8, Hard 4/8. A Harrier that never bombs (test only) now loses the Hueys: 1/8 Easy, 0/8 Hard.
+
+## v35 (update 18): Settings tidy
+- One graphics slider (battery saver, balanced, sharpest) replaces the sharpness, 30 frames and WebGPU switches. Old saved choices carry over.
+- WebGPU is used for Kuwait smoke whenever the phone has it, except on battery saver, with WebGL as the fallback. Not checked on a real phone this way.
+- The smoke test sits under Testing in Settings.
