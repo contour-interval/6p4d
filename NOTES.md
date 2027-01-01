@@ -235,3 +235,9 @@ Next: a combat mode as its own version, true to each aircraft (landing troops, f
 - One graphics slider (battery saver, balanced, sharpest) replaces the sharpness, 30 frames and WebGPU switches. Old saved choices carry over.
 - WebGPU is used for Kuwait smoke whenever the phone has it, except on battery saver, with WebGL as the fallback. Not checked on a real phone this way.
 - The smoke test sits under Testing in Settings.
+
+## v36 (update 19): radar guns and the deck
+- `SOVIET_AAA` at the top of `src/combat.js`: published envelopes of Soviet AA guns, for reuse.
+- Against the Harrier: Shilka 2,500 m slant and 1,500 m up (published; also 8,200 ft and 4,900 ft). 57 mm 4,000 m slant (its range by eye), stopped at 10,000 ft (game choice, no ceiling found). At its radar range of 6,000 m the computer Harrier won 0 of 8 on Hard.
+- The deck is a guide, not a rule: computer pilot and Watch fly above it, Easy gets the path at that height and warnings. Hard says nothing about it.
+- Computer over 8 runs, Easy: Huey 8, 8, Harrier 8, Cobra 8. Hard: Huey low 4, high 0, Harrier 7, Cobra 6.

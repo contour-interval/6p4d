@@ -17,8 +17,8 @@ function wayFor(s,agl){const w=s.war,L=w.lz,W=s.W,off=TRIP[s.craft.id].off,C=250
 const TIERS=[15,25,40,60,90,130,200,320,500];
 // the whole thing for this aircraft, worked out again when a gun stops. top: the greatest height at each point that shows you to nobody extra. floor: for the jets, if high is safer than low
 function wayIs(s){const w=s.war,k=posts(w).length;if(w.way&&w.way.k===k&&w.way.id===s.craft.id)return w.way;if(s.craft.id==='f35')return w.way={P:[],agl:1300,shown:0,k,id:'f35',high:false}; // nothing down there can reach it
- const heli=!s.jet||s.tilt,try_=(heli?[s.tilt?30:14]:[90,1300]).map(h=>wayFor(s,h)).filter(Boolean).sort((a,b)=>a.shown-b.shown),q=try_[0]||{P:[],agl:14,shown:0};q.k=k;q.id=s.craft.id;q.high=q.agl>1000;
- for(const p of q.P){p.y=Math.max(0,s.W.H(p.x,p.z));if(q.high){p.lo=900;for(const h of[1500,1300,1100])if(watchers(s,p.x,p.z,h)<=p.n)p.lo=h;else break;p.top=9999}else{p.lo=0;p.top=q.agl;for(const h of TIERS)if(h>q.agl){if(watchers(s,p.x,p.z,h)>p.n)break;p.top=h}}}
+ const heli=!s.jet||s.tilt,deck=s.craft.id==='jet'&&!s.tilt,try_=(deck?[DECK+150]:heli?[s.tilt?30:14]:[90,1300]).map(h=>wayFor(s,h)).filter(Boolean).sort((a,b)=>a.shown-b.shown),q=try_[0]||{P:[],agl:14,shown:0};q.k=k;q.id=s.craft.id;q.high=q.agl>1000;if(deck)q.gate=DECK+150;
+ for(const p of q.P){p.y=Math.max(0,s.W.H(p.x,p.z));if(deck){p.lo=DECK;p.top=9999}else if(q.high){p.lo=900;for(const h of[1500,1300,1100])if(watchers(s,p.x,p.z,h)<=p.n)p.lo=h;else break;p.top=9999}else{p.lo=0;p.top=q.agl;for(const h of TIERS)if(h>q.agl){if(watchers(s,p.x,p.z,h)>p.n)break;p.top=h}}}
  // a ceiling that comes down gives warning: nobody can drop 100 metres in a second
  if(!q.high)for(const d of[1,-1])for(let i=d>0?1:q.P.length-2;i>=0&&i<q.P.length;i+=d)q.P[i].top=Math.min(q.P[i].top,q.P[i-d].top+18);
  w.way=q;w.wi=0;return q}

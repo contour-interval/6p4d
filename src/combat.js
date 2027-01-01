@@ -1,9 +1,21 @@
+// Soviet anti-aircraft guns, metres. Published figures from secondary sources, which disagree and measure differently; null where none was found.
+// range is slant range, alt is how high it is any use. Kept on its own so that other games can lift it.
+// In the game the 57 mm uses its range by eye (6,000 m by radar beat the computer pilot every time on Hard) and stops at the hard deck, since no ceiling was found.
+const SOVIET_AAA={
+ zpu:{mm:14.5,aim:'eye',range:1400,alt:1400},
+ zu23:{mm:23,aim:'eye',range:2500,alt:1500},
+ zsu234:{mm:23,aim:'radar',range:2500,alt:1500},
+ m1939:{mm:37,aim:'eye',range:null,alt:4000},
+ s60:{mm:57,aim:'radar',range:6000,rangeByEye:4000,alt:null},
+ ks12:{mm:85,aim:'radar',range:null,alt:null},// quoted anywhere from 6,000 to 10,000
+ ks19:{mm:100,aim:'radar',range:null,alt:12700},// time fuse; 15,400 quoted with a proximity fuse
+};
 // Combat, in the two Marine pairs: a carrier lands troops in a field with defended positions round it, and its jet stops them.
 // Kuwait: sandbagged heavy machine guns, rifles and shoulder-fired missiles. Guadalcanal: two radar-aimed gun vehicles, a missile carrier and a dug-in machine gun.
 // The Huey (8 soldiers) goes with the Harrier or the Cobra, the V-22 (24) with the F-35B. You fly one and the computer flies the other. No drawing here. Everything worth tuning is in WAR.
 const WAR={lz:[300,-2700],guns:[[-620,260],[640,-420],[800,420],[-470,-560]],see:{heli:1500,jet:1700,f35:900,v22:1900,cobra:1350},bombs:{jet:6,f35:8,cobra:8},tough:{heli:7,jet:6,f35:5,v22:9,cobra:9},wait:85,par:{heli:210,v22:420},flares:{heli:4,jet:6,f35:4,v22:5,cobra:5},fool:{heli:.85,jet:.85,f35:.95,v22:.9,cobra:.88},
  // what shoots. mg: 12.7 mm on open sights. aaa: a vehicle with four 25 mm guns and a radar. sam: a shoulder-fired missile that follows heat. Ranges are the published ones, rounded; how often they hit is by feel
- kinds:{mg:{range:1500,see:1,react:1.3,every:2.2,burst:6,gap:.1,speed:840,loose:.017,lead:.8,hurt:1,blast:30,name:'Machine gun'},aaa:{range:2500,see:1.35,react:1.2,every:2.3,burst:8,gap:.06,speed:1050,loose:.011,lead:.45,hurt:2,blast:16,name:'Gun vehicle'},zsu:{range:2200,see:1.5,react:3.4,every:3.6,burst:10,gap:.07,speed:930,loose:.021,lead:.6,hurt:2,blast:12,nerve:.1,name:'Shilka'},heli:{range:1100,see:1,react:9},t72:{range:900,see:.8,react:5,every:4,burst:5,gap:.12,speed:850,loose:.03,lead:.4,hurt:1,blast:12},s60:{range:3800,see:1.7,react:4,every:3.4,burst:4,gap:.4,speed:1000,loose:.016,lead:.55,hurt:3,blast:10,name:'57 mm gun'},sam:{min:450,range:3600,see:1.7,react:3.6,every:20,ammo:4,blast:30,name:'Missiles'},
+ kinds:{mg:{range:1500,see:1,react:1.3,every:2.2,burst:6,gap:.1,speed:840,loose:.017,lead:.8,hurt:1,blast:30,name:'Machine gun'},aaa:{range:2500,see:1.35,react:1.2,every:2.3,burst:8,gap:.06,speed:1050,loose:.011,lead:.45,hurt:2,blast:16,name:'Gun vehicle'},zsu:{range:2200,see:1.5,react:3.4,every:3.6,burst:10,gap:.07,speed:930,loose:.021,lead:.6,hurt:2,blast:12,nerve:.1,air:SOVIET_AAA.zsu234.range,ceil:SOVIET_AAA.zsu234.alt,name:'Shilka'},heli:{range:1100,see:1,react:9},t72:{range:900,see:.8,react:5,every:4,burst:5,gap:.12,speed:850,loose:.03,lead:.4,hurt:1,blast:12},s60:{range:3800,see:1.7,react:4,every:3.4,burst:4,gap:.4,speed:1000,loose:.016,lead:.55,hurt:3,blast:10,air:SOVIET_AAA.s60.rangeByEye,ceil:3048,name:'57 mm gun'},sam:{min:450,range:3600,see:1.7,react:3.6,every:20,ammo:4,blast:30,name:'Missiles'},
   // sea drones off Guadalcanal: a boat seven metres long with nobody in it. One sort has a heavy machine gun, the other a rack of short-range missiles. Made up, from what such boats carry in the 2020s
   boat:{range:1900,see:1.2,react:1.5,every:2.7,burst:6,gap:.09,speed:860,loose:.021,lead:.7,hurt:1,blast:18,name:'Sea drone, gun'},bsam:{min:450,range:3200,see:1.5,react:3.6,every:22,ammo:2,blast:18,name:'Sea drone, missiles'}},
  side:{kuwait:['mg','sam','mg','mg'],isle:['aaa','sam','mg','aaa']},missile:{speed:560,turn:.42,life:8,hurt:5},rifles:{range:380,rate:.11},run:.2,cover:{range:800,every:1.1,hold:1.3}};
@@ -12,7 +24,7 @@ WAR.route=[[-2100,13150,'mg'],[520,13080,'mg'],[-700,12350,'sam'],[-3300,11500,'
 // the picket line off Guadalcanal: x east or west of the field, then metres out from the beach. The ship's own drones have cleared everything further out
 WAR.picket=[[-2300,1500,'boat'],[-900,2000,'bsam'],[350,1450,'boat'],[1750,1900,'boat']];const DRONE=g=>g.kind==='boat'||g.kind==='bsam';
 // Eyes, not radar, find you: against the ground, in haze, something 15 metres up is seen from about 60 percent of the distance, and from 60 metres up nothing hides you. By feel, but the guns, the green path and the map all go by it
-const lowK=(g,agl)=>g.kind==='aaa'?1:clampF(.47+agl/115,.5,1),reachOf=(s,g,agl)=>Math.min(WAR.kinds[g.kind].range,WAR.see[s.craft.id]*WAR.kinds[g.kind].see*(s.hard?WAR.hard.see:1))*lowK(g,agl==null?s.agl||0:agl);
+const lowK=(g,agl)=>g.kind==='aaa'?1:clampF(.47+agl/115,.5,1),reachOf=(s,g,agl)=>(s.craft.id==='jet'&&kindOf(s,g).air||Math.min(WAR.kinds[g.kind].range,WAR.see[s.craft.id]*WAR.kinds[g.kind].see*(s.hard?WAR.hard.see:1)))*lowK(g,agl==null?s.agl||0:agl);
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
 const woody=(W,x,z)=>!!(W.wood&&W.wood(x,z));
 // the flattest open ground near a place
@@ -54,7 +66,7 @@ const radarOn=(s,g)=>(s.t+g.i*7)%24<15;
 // Hard: they see you sooner, shoot more often and straighter, and flares fool fewer missiles
 WAR.hard={react:.45,every:.45,loose:.55,fool:.65,lead:.35,see:1.35,rifles:3.5,job:{heli:1.22,jet:.86,cobra:.9,v22:.97,f35:1}};const KH={};for(const k in WAR.kinds){const K=WAR.kinds[k],h=WAR.hard;KH[k]={...K,react:K.react*h.react,every:K.every*h.every,loose:K.loose&&K.loose*h.loose,lead:K.lead&&K.lead*h.lead}}
 const kindOf=(s,g)=>(s.hard?KH:WAR.kinds)[g.kind];
-function shoot(s,g,dt){if(RADAR(g)){if(!radarOn(s,g)){g.at=null;g.lock=g.left=0;return}if(g.at===s&&g.lock>.5&&!(g.tone>s.t)){g.tone=s.t+9;s.ev.push('radar')}if(g.shy){g.on=false;g.fled=true;s.ev.push('rfled');return}}const w=s.war;let K=kindOf(s,g);if(s.hard){const j=WAR.hard.job[s.craft.id];K={...K,every:K.every/j,loose:K.loose&&K.loose/j,react:K.react/j}}if((g.look-=dt)<=0){g.look=s.hard?.3/WAR.hard.job[s.craft.id]:.3;let b=null,bd=1e9;const c=[];if(s.flown&&s.agl>1.2&&!s.dead)c.push([s,reachOf(s,g)*(g.road&&g.kind==='mg'?1.5:1)]);if(w.h&&w.h.go!=='wait'&&w.h.go!=='home')c.push([w.h,1300]);for(const q of w.wing)if(airborne(q)&&q.go!=='down')c.push([q,reachOf(s,g,q.agl)]);for(const[o,r]of c){const d=sees(s,g,o,r);if(d&&d>(K.min||0)){const e=o===s?d*1.5:d;if(e<bd){bd=e;b=o}}}g.lock=b&&b===g.at?g.lock+.3:0;g.at=b}
+function shoot(s,g,dt){if(RADAR(g)){if(!radarOn(s,g)){g.at=null;g.lock=g.left=0;return}if(g.at===s&&g.lock>.5&&!(g.tone>s.t)){g.tone=s.t+9;s.ev.push('radar')}if(g.shy){g.on=false;g.fled=true;s.ev.push('rfled');return}}const w=s.war;let K=kindOf(s,g);if(s.hard){const j=WAR.hard.job[s.craft.id];K={...K,every:K.every/j,loose:K.loose&&K.loose/j,react:K.react/j}}if((g.look-=dt)<=0){g.look=s.hard?.3/WAR.hard.job[s.craft.id]:.3;let b=null,bd=1e9;const c=[];if(s.flown&&s.agl>1.2&&!s.dead)c.push([s,reachOf(s,g)*(g.road&&g.kind==='mg'?1.5:1)]);if(w.h&&w.h.go!=='wait'&&w.h.go!=='home')c.push([w.h,1300]);for(const q of w.wing)if(airborne(q)&&q.go!=='down')c.push([q,reachOf(s,g,q.agl)]);for(const[o,r]of c){if(o.y-g.y>(K.ceil||1e9))continue;const d=sees(s,g,o,r);if(d&&d>(K.min||0)){const e=o===s?d*1.5:d;if(e<bd){bd=e;b=o}}}g.lock=b&&b===g.at?g.lock+.3:0;g.at=b}
  if(!g.at)return;const o=g.at,d=Math.hypot(o.x-g.x,o.y-g.y,o.z-g.z);g.yaw+=clampF(wrapF(Math.atan2(-(o.x-g.x),-(o.z-g.z))-g.yaw),-dt*1.6,dt*1.6);g.up=Math.asin(clampF((o.y-g.y)/d,-.1,1));if(g.lock<K.react)return;
  // the road guns also try their luck far beyond a sensible range. It is mostly for show
  if(g.road&&g.kind==='mg'&&d>reachOf(s,g))K={...K,loose:K.loose*2.6,every:K.every*1.5,far:true};if(o===s)g.known=true;
@@ -93,7 +105,7 @@ function war(s,dt){wings(s,dt);if(s.dead)return;const w=s.war,L=w.lz,heli=!!s.cr
 // The long flight between the ship and the shore. You get it moving in the right direction, then the computer flies it at four times the speed and gives it back just short of the coast (or of the ship).
 // Out at sea, where nothing but water is in sight, the leg is quietly cut short: 42 km would take the Huey three minutes even at that rate.
 // v: cruise, metres a second. h: height. p: lever. off and home: how far short of the beach and the ship you get it back. min: how fast you must be going first
-const TRIP={cobra:{v:72,h:42,p:.55,off:380,home:1100,min:30,land:[6800,2600]},heli:{v:48,h:42,p:.52,off:380,home:1100,min:28,land:[6800,-700]},jet:{v:180,h:330,p:.55,off:1500,home:5200,vh:130,hh:380,min:95,land:[6800]},v22:{v:100,h:75,p:.6,off:5300,home:4300,min:52},f35:{v:200,h:900,p:.42,off:6500,home:7000,vh:150,hh:450,min:112}},TRIPX=4;
+const TRIP={cobra:{v:72,h:42,p:.55,off:380,home:1100,min:30,land:[6800,2600]},heli:{v:48,h:42,p:.52,off:380,home:1100,min:28,land:[6800,-700]},jet:{v:180,h:3200,p:.55,off:1500,home:5200,vh:130,hh:380,min:95,land:[6800]},v22:{v:100,h:75,p:.6,off:5300,home:4300,min:52},f35:{v:200,h:900,p:.42,off:6500,home:7000,vh:150,hh:450,min:112}},TRIPX=4;
 const beach=(W,x)=>{if(W.shore)return W.oz+W.shore(x);let z=OZ+9000;while(z>-60000&&W.wet(x,z))z-=25;return z};
 // 1: on the way out, 2: on the way home, 0: not possible now
 // 3: over the land. Kuwait's field is 14 km from the beach, which the jet crosses in a minute, but the Huey takes the dull part of it at speed too
