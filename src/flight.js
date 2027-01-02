@@ -179,7 +179,7 @@ function step(s,c,dt){if(s.dead||s.result)return;if(s.war&&s.war.far){const w=s.
  if(s.W.roofAt&&s.y<s.W.roofAt(s.x,s.z,s.tilt?3.5:2.5))return die(s,'That was somebody\'s roof. They will want a word.','box');
  for(const b of s.W.boxes||[])if(Math.hypot(s.x-b.x,s.z-b.z)<b.r&&s.y<b.y+b.h)return die(s,'That was an armoured carrier. The carrier is fine.','box');
  for(const t of s.W.near(s.x,s.z))if(s.y-t.y<t.h*.9&&Math.hypot(t.x-s.x,t.z-s.z)<(s.tilt?6:jet?3:3.6))return die(s,'That was a tree. It was there before you.','tree');
- if(Math.hypot(s.x,s.W.far?s.z-clampF(s.z,-42000,0):s.z)>EDGE)return die(s,'Out of radio range. It is somebody else\'s problem now.','lost');
+ if(Math.hypot(s.x,s.W.far?s.z-clampF(s.z,-42000,0):s.z)>EDGE)return die(s,'You flew right off the map. Somebody else is coming to look for you.','lost');
  if(q.on==='sea'&&s.y<=q.y+.3)return die(s,'That is the sea. The ship was the grey thing.','sea');if(S.sea){const l=aboard(s.ship,s.x,s.y+1.5,s.z);if(Math.abs(l[0])<SHIP.half+(l[2]<SHIP.fwd-1?1:0)&&l[2]<SHIP.aft&&l[2]>-108&&l[1]<(l[2]<SHIP.fwd+(jet?3.5:1)?l[2]<-40?13:SHIP.hang+1:-.2))return die(s,l[1]<0?'You found the ship. Aim higher.':'That was the hangar door. It was closed.','ship')}
  if(s.y<=q.y){const sink=(q.vy||0)-s.vy,slide=Math.hypot(s.vx-q.vx,s.vz-q.vz),fw=!s.S.sea?Math.abs((s.vx-q.vx)*Math.sin(s.yaw)+(s.vz-q.vz)*Math.cos(s.yaw)):0,side=Math.sqrt(Math.max(0,slide*slide-fw*fw));
   if(!s.down){s.touch=sink;s.ev.push('touch');

@@ -241,3 +241,7 @@ Next: a combat mode as its own version, true to each aircraft (landing troops, f
 - Against the Harrier: Shilka 2,500 m slant and 1,500 m up (published; also 8,200 ft and 4,900 ft). 57 mm 4,000 m slant (its range by eye), stopped at 10,000 ft (game choice, no ceiling found). At its radar range of 6,000 m the computer Harrier won 0 of 8 on Hard.
 - The deck is a guide, not a rule: computer pilot and Watch fly above it, Easy gets the path at that height and warnings. Hard says nothing about it.
 - Computer over 8 runs, Easy: Huey 8, 8, Harrier 8, Cobra 8. Hard: Huey low 4, high 0, Harrier 7, Cobra 6.
+
+## v37 (update 20): crews survive, less drama
+- Removed the radio-control line and the Eject button. Every crash text has the people aboard getting out; a downed Huey or V-22 lets its Marines out.
+- Explosions only after a very fast impact (over 45 m/s) or a burning well, and much smaller. Airframes bend and break less. F-35B hit limit 5 to 8, so one missile does not down it.
