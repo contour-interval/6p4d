@@ -8,7 +8,7 @@ The quote is where the name comes from. This game is not connected with *Red vs.
 
 **[Play it](https://contour-interval.github.io/6p4d/)**
 
-A phone game: hover, fly, fight and land real aircraft at real sizes and speeds. `six-pedals.html` is the whole game apart from three.js. Each version up to v28 is its own commit of that file; the source starts at v29. Working notes are in [NOTES.md](NOTES.md).
+A phone game: hover, fly, fight and land real aircraft at real sizes and speeds. `six-pedals.html` is the whole game apart from three.js. Each version up to v28 is its own commit of that file; the source starts at v29. Working notes are in [NOTES.md](NOTES.md), and open items in [TODO.md](TODO.md).
 
 - Build: `npm run build` (needs Node and Python).
 - Test: `npm test`, under a minute. `HARD=1 node src/combat.test.cjs 30 kuwait` flies the Hard battle.
